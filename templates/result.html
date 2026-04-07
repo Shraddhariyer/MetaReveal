@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Analysis Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #38bdf8;
+        }
+
+        h2 {
+            color: #facc15;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .status {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        a {
+            color: #38bdf8;
+        }
+
+        button {
+            background-color: #38bdf8;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            color: black;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0ea5e9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📊 Analysis Result</h1>
+
+    <!-- STATUS -->
+    <div class="card">
+        <h2>Status</h2>
+        <p class="status">{{ risk.status }}</p>
+        <p><b>Risk Score:</b> {{ risk.score }}</p>
+
+        {% if risk.risks %}
+        <ul>
+            {% for r in risk.risks %}
+            <li>{{ r }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+
+    <!-- METADATA -->
+    <div class="card">
+        <h2>📄 Metadata</h2>
+
+        {% if metadata.error %}
+            <p>{{ metadata.error }}</p>
+        {% else %}
+            <ul>
+                {% for key, value in metadata.items() if key not in ["Summary", "URLs Found"] %}
+                    {% if key == "Google Maps" %}
+                        <li>
+                            <b>Location:</b>
+                            <a href="{{ value }}" target="_blank">View on Map</a>
+                        </li>
+                    {% else %}
+                        <li><b>{{ key }}:</b> {{ value }}</li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+
+    <!-- HASHES -->
+    <div class="card">
+        <h2>🔐 File Hashes</h2>
+        {% if hashes %}
+            <p><b>MD5:</b> {{ hashes.MD5 }}</p>
+            <p><b>SHA1:</b> {{ hashes.SHA1 }}</p>
+            <p><b>SHA256:</b> {{ hashes.SHA256 }}</p>
+        {% endif %}
+    </div>
+
+    <!-- URLS -->
+    <div class="card">
+        <h2>🔗 URLs Found</h2>
+        {% if metadata.get("URLs Found") %}
+            {% for url in metadata["URLs Found"] %}
+                <p><a href="{{ url }}" target="_blank">{{ url }}</a></p>
+            {% endfor %}
+        {% else %}
+            <p>No URLs found</p>
+        {% endif %}
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="card">
+        <h2>🧠 Summary</h2>
+        <p>{{ metadata.get("Summary", "No summary available") }}</p>
+    </div>
+
+    <div class="card">
+        <a href="/">⬅ Go Back</a>
+    </div>
+
+</div>
+
+</body>
+</html>

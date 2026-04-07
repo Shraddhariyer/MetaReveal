@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>MetaReveal</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #38bdf8;
+        }
+
+        h2 {
+            color: #facc15;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        input[type="file"] {
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background-color: #38bdf8;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            color: black;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background-color: #0ea5e9;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .disclaimer {
+            background: #7f1d1d;
+            padding: 15px;
+            border-radius: 8px;
+            color: #fecaca;
+        }
+
+        .nav {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🛡️ MetaReveal</h1>
+
+        <!-- 🔝 TOP NAVIGATION -->
+        <div class="nav">
+            <a href="#analyze">
+                <button>🔍 Analyze</button>
+            </a>
+            <a href="#clean">
+                <button>🧼 Remove Metadata</button>
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>🔍 What is MetaReveal?</h2>
+            <p>
+                MetaReveal is a lightweight digital forensics and privacy analysis tool that extracts metadata,
+                detects hidden risks, analyzes document content, and helps identify potential information exposure
+                in files such as images and PDFs.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>⚙️ Features</h2>
+            <ul>
+                <li>📄 Extract metadata from images & PDFs</li>
+                <li>📍 Detect GPS location leaks</li>
+                <li>🔗 Extract URLs from documents</li>
+                <li>🧠 Generate content summary</li>
+                <li>⚠️ Risk scoring based on data exposure</li>
+                <li>🔐 Generate file hashes (MD5, SHA1, SHA256)</li>
+                <li>🧼 Remove metadata for privacy protection</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🎯 Use Cases</h2>
+            <ul>
+                <li>🕵️ OSINT investigations</li>
+                <li>🔐 Privacy auditing before sharing files</li>
+                <li>📧 Detect phishing PDFs and suspicious documents</li>
+                <li>🏢 Corporate data leak prevention</li>
+                <li>👨‍💻 Cybersecurity learning & analysis</li>
+            </ul>
+        </div>
+
+        <!-- 🔍 ANALYZE -->
+        <div class="card" id="analyze">
+            <h2>🔍 Analyze File</h2>
+            <p>Upload a file to detect metadata, risks, hidden content, and more.</p>
+            <form action="/analyze" method="POST" enctype="multipart/form-data">
+                <input type="file" name="file" required>
+                <br>
+                <button type="submit">Analyze</button>
+            </form>
+        </div>
+
+        <!-- 🧼 CLEAN -->
+        <div class="card" id="clean">
+            <h2>🧼 Remove Metadata</h2>
+            <p>Upload a file to remove metadata and protect your privacy.</p>
+            <form action="/clean" method="POST" enctype="multipart/form-data">
+                <input type="file" name="file" required>
+                <br>
+                <button type="submit">Clean & Download</button>
+            </form>
+        </div>
+
+        <!-- ⚠️ DISCLAIMER -->
+        <div class="card disclaimer">
+            <h2>⚠️ Disclaimer</h2>
+            <p>
+                This tool is intended for educational and ethical use only.
+                Users are responsible for ensuring that they have permission to analyze any files.
+                MetaReveal does not guarantee complete detection of all threats or hidden data.
+            </p>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
